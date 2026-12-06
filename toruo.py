@@ -58,7 +58,7 @@ Example:
 """
 
 __all__ = ['DEBUG', 'dFOV', 'dRot', 'dMov', 'shake_factor', 'shake_freq',
-           'activate', 'set_toruo', 'jump_toruo', 'setfactor', 'setshakemode', 'set_gcdist',
+           'activate', 'setup_mp', 'set_toruo', 'jump_toruo', 'setfactor', 'setshakemode', 'set_gcdist',
            'screenshot']
 __version__ = '3.5.1'
 __author__ = "AKAGI"
@@ -70,7 +70,7 @@ except ModuleNotFoundError:
     print('VRMAPIが見つかりません。VRMNXシステムでしか動作しません。')
     raise
 
-from math import sin,cos,tan,sqrt, pi, pow, ceil,floor
+from math import sin,cos,tan,sqrt, pi, pow, ceil,floor, atan2, exp
 from random import triangular
 import json
 import os.path
@@ -172,6 +172,25 @@ _tracking_af = [False]
 # 追い撮りモード
 _following_relpos = {'r':[256.0], 'theta':[0.0], 'phi':[0.0]}  # r:動径, theta:水平角, phi:垂直角  角度はdegree
 
+# モーションパス連携
+_mplist = {'obj': [], 'id': [], 'name': []}
+_mp_active = False
+_mp_active_obj: vrmapi.VRMMotionPath | None = None
+_mp_active_cam: vrmapi.VRMCamera | None = None
+_mp_selected_id = [0]
+_mp_track = [False]     # False: 通常, True: 列車追尾
+_mp_at_mode = [0]       # 0: モーションパス進行方向に対する相対角度, 1: グローバル座標系内で一定の方角
+_mp_offset = [0.0]      # Start時オフセット角度（deg）
+_mp_yaw = 0.0           # ゲームパッド首振り（水平角度, rad）
+_mp_pitch = 0.0         # ゲームパッド首振り（垂直角度, rad）
+_mp_prev_pos: list[float] | None = None  # 前フレームのMPカメラ座標（進行方向算出用）
+_mp_dir_angle = 0.0     # MP進行方向の水平角（rad）
+_mp_smooth_vx = 0.0     # 進行方向ベクトルの指数平滑X成分
+_mp_smooth_vz = 0.0     # 進行方向ベクトルの指数平滑Z成分
+_mp_skip_frames = 2     # Start直後の位置ワープを無視するためのスキップフレーム数
+_MP_SMOOTH_TAU = 0.15   # 指数平滑化の時定数（秒）
+_mp_shortcuts = {}      # key(str): {'mp_id': int, 'mp_obj': VRMMotionPath, 'track': bool, 'at_mode': int, 'offset': float}
+
 # ゲームパッドFLG
 _GPlist = [False, False, False, False]  #: 接続されているとTrue 
 _gamepad_sw = [-1]  #: -1で無効、0-3で撮る夫くんで使用するゲームパッドのデバイス番号
@@ -190,6 +209,7 @@ GP_BUTTONS = [1,2,4,8, 0x10, 0x20, 0x100, 0x200, 0x1000, 0x2000, 0x4000, 0x8000]
 EVUID_TORUOFRAME = 1060000
 EVUID_TORUOSWITCH = 1060001
 EVUID_TORUOSHAKE = 1060101
+EVUID_TORUOMP_BASE = 1060200
 
 
 # マイピクチャを取得（スクリーンショットの保存先）
@@ -236,6 +256,7 @@ def activate(obj: vrmapi.VRMLayout, ev: str, param: dict) -> None:
         refresh_GPlist()
         _load_config()
         _refresh_trainlist()
+        _refresh_mplist()
         vrmapi.LOG('撮る夫くん(Ver.{}) stand by. {}'.format(__version__, DIRECTORY))
         #print(MYPICTURES)
         return
@@ -269,29 +290,39 @@ def activate(obj: vrmapi.VRMLayout, ev: str, param: dict) -> None:
     global _shake_vt
     global _dash_factor
     global _depth
+    global _mp_yaw
+    global _mp_pitch
+    global _mp_prev_pos
+    global _mp_dir_angle
+    global _mp_smooth_vx
+    global _mp_smooth_vz
+    global _mp_skip_frames
 
-    """
-    # キー操作の処理
-    # ズームイン
-    stat = NXSYS.GetKeyStat('E') + NXSYS.GetKeyStat('W') + NXSYS.GetKeyStat('R') + 3.0
-    if stat > 0.0:
-        _zoom(-1, ftime)
+    if _mp_active and _mp_active_cam is not None:
+        # MPカメラの座標を取得して，グローバルカメラのfrom座標に反映
+        mp_pos = _mp_active_cam.GetPosition()
+        if _mp_skip_frames > 0:
+            _mp_skip_frames -= 1
+        elif _mp_prev_pos is not None:
+            vx = mp_pos[0] - _mp_prev_pos[0]
+            vz = mp_pos[2] - _mp_prev_pos[2]
+            if vx * vx + vz * vz > 1e-6:
+                vx_s = vx / ftime if ftime > 0.0 else vx
+                vz_s = vz / ftime if ftime > 0.0 else vz
+                if _mp_smooth_vx == 0.0 and _mp_smooth_vz == 0.0:
+                    _mp_smooth_vx = vx_s
+                    _mp_smooth_vz = vz_s
+                else:
+                    alpha = 1.0 - exp(-ftime / _MP_SMOOTH_TAU) if ftime > 0.0 else 0.2
+                    _mp_smooth_vx += alpha * (vx_s - _mp_smooth_vx)
+                    _mp_smooth_vz += alpha * (vz_s - _mp_smooth_vz)
+                if _mp_smooth_vx * _mp_smooth_vx + _mp_smooth_vz * _mp_smooth_vz > 1e-6:
+                    _mp_dir_angle = atan2(_mp_smooth_vz, _mp_smooth_vx)
+        _mp_prev_pos = list(mp_pos)
+        dir_vec = [campos[3]-campos[0], campos[4]-campos[1], campos[5]-campos[2]]
+        campos[0:3] = mp_pos
+        campos[3:6] = vecadd(mp_pos, dir_vec)
 
-    # ズームアウト
-    stat = NXSYS.GetKeyStat('S') + NXSYS.GetKeyStat('D') + NXSYS.GetKeyStat('F') + 3.0
-    if stat > 0.0:
-        _zoom(1, ftime)
-
-    # 左回転
-    stat = NXSYS.GetKeyStat('W') + NXSYS.GetKeyStat('S') + 2.0
-    if stat > 0.0:
-        _rotate(campos, -1, ftime)
-
-    # 右回転
-    stat = NXSYS.GetKeyStat('R') + NXSYS.GetKeyStat('F') + 2.0
-    if stat > 0.0:
-        _rotate(campos, 1, ftime)
-    """
     # ゲームパッド操作
     if _gamepad_sw[0] in [0,1,2,3]:
         gp = _gamepad_sw[0]  # ゲームパッドを取得
@@ -300,7 +331,22 @@ def activate(obj: vrmapi.VRMLayout, ev: str, param: dict) -> None:
         if NXSYS.GetGamepadB(gp):
             screenshot()
 
-        if _toruomode[0] != 2:  # 追い撮りモード以外
+        if _mp_active:
+            # MP制御中は移動無効、列車追尾時を除き首振り可能
+            if not _mp_track[0]:
+                RX = NXSYS.GetGamepadAnalogStickRX(gp)
+                RY = NXSYS.GetGamepadAnalogStickRY(gp)
+                if _mp_at_mode[0] == 0:
+                    if abs(RX) > 100:
+                        _mp_yaw += adjust_analogR(RX) * dRot * ftime
+                    if abs(RY) > 100:
+                        _mp_pitch = clip(_mp_pitch + adjust_analogR(RY) * _gamepad_RYsgn * dRot * ftime, -pi/2 + 0.05, pi/2 - 0.05)
+                else:
+                    if abs(RX) > 100:
+                        _rotate(campos, adjust_analogR(RX), ftime)
+                    if abs(RY) > 100:
+                        _rotatevt(campos, adjust_analogR(RY) * _gamepad_RYsgn, ftime)
+        elif _toruomode[0] != 2:  # 追い撮りモード以外
             # ダッシュ処理
             if NXSYS.GetGamepadA(gp):
                 _dash_factor += DASH_DIFF * ftime
@@ -365,17 +411,28 @@ def activate(obj: vrmapi.VRMLayout, ev: str, param: dict) -> None:
             _depth[0] = clip(d, 0.1, 0.5)
             _focus()
 
+    # MP通常視点（進行方向に対する相対角度モード）
+    is_mp_rel = _mp_active and _mp_active_cam is not None and not _mp_track[0] and _mp_at_mode[0] == 0
+    if is_mp_rel:
+        theta = _mp_dir_angle + (_mp_offset[0] * pi / 180.0) + _mp_yaw
+        d = _gcdist[0]
+        dx = d * cos(_mp_pitch) * cos(theta)
+        dy = d * sin(_mp_pitch)
+        dz = d * cos(_mp_pitch) * sin(theta)
+        campos[3:6] = [campos[0] + dx, campos[1] + dy, campos[2] + dz]
+
     # 追尾処理
     istracking = False  # 初期化
 
-    if _toruomode[0] == 1 and _tracking_car:
+    is_mp_track = _mp_active and _mp_track[0]
+    if (is_mp_track or (not _mp_active and _toruomode[0] == 1)) and _tracking_car:
         # 追尾モード時
         if _fuzzytrack[0]:
             tgtpos = _tracktargetpos_fuzzy(_tracking_trainid[0], _tracking_carnum[0]-1)
         else:
             tgtpos = _getcarworldpos(car=_tracking_car)
         dist = vecdistance(campos[0:3], tgtpos)
-        if dist < _tracking_dist[0]:
+        if is_mp_track or dist < _tracking_dist[0]:
             istracking = True
             campos[3:6] = tgtpos
             if _tracking_af[0]:
@@ -385,7 +442,7 @@ def activate(obj: vrmapi.VRMLayout, ev: str, param: dict) -> None:
                 #_blur[0] = 2*(135.0-_fov[0])/125.0
                 _focus()
 
-    if _toruomode[0] == 2 and _tracking_car:
+    if not _mp_active and _toruomode[0] == 2 and _tracking_car:
         # 追い撮りモード時
         # atの取得
         if _fuzzytrack[0]:
@@ -415,9 +472,9 @@ def activate(obj: vrmapi.VRMLayout, ev: str, param: dict) -> None:
     
     # ブレ計算
     if _shakemode[0]:
-        if istracking:
-            _shake_hr += _shake_dhr * dRot * ftime
-            _shake_vt += _shake_dvt * dRot * ftime
+        if istracking or is_mp_rel:
+            _shake_hr += _shake_dhr * ftime
+            _shake_vt += _shake_dvt * ftime
             _rotate(campos, _shake_hr, 1.0)
             _rotatevt(campos, _shake_vt, 1.0)
         else:
@@ -425,7 +482,6 @@ def activate(obj: vrmapi.VRMLayout, ev: str, param: dict) -> None:
             _rotatevt(campos, _shake_dvt, ftime)
             
     NXSYS.SetGlobalCameraPos(campos)
-    LOG('Toruo OK')
 
 
 def jump_toruo(id=0):
@@ -887,6 +943,134 @@ def _refresh_trainlist():
     _trainlist['name'] = [t.GetNAME() for t in _trainlist['obj'] if not t.GetDummyMode()]
 
 
+def _refresh_mplist():
+    """モーションパスリストを更新"""
+    global _mplist
+    _mplist['obj'] = []
+    LAYOUT.ListMotionPath(_mplist['obj'])
+    _mplist['id'] = [mp.GetID() for mp in _mplist['obj']]
+    _mplist['name'] = [mp.GetNAME() for mp in _mplist['obj']]
+    if _mplist['id'] and _mp_selected_id[0] not in _mplist['id']:
+        _mp_selected_id[0] = _mplist['id'][0]
+
+
+def _start_mp(mp_obj, track=None, at_mode=None, offset=None):
+    """モーションパス連携を開始（最初から再生）"""
+    global _mp_active, _mp_active_obj, _mp_active_cam, _mp_yaw, _mp_pitch, _mp_prev_pos, _mp_dir_angle, _mp_smooth_vx, _mp_smooth_vz, _mp_skip_frames, _shake_hr, _shake_vt
+    if mp_obj is None:
+        return
+    tid = mp_obj.GetTargetID()
+    cam = LAYOUT.GetCamera(tid)
+    rtype = cam.GetTYPE() if cam is not None else None
+    if rtype != 2:  # 2: CAMERA
+        cname = cam.GetNAME() if cam is not None else "None"
+        vrmapi.LOG('[toruo] モーションパス({})のターゲットが地上カメラではありません。(tid={}, rtype={}, cam={})'.format(mp_obj.GetNAME(), tid, rtype, cname))
+        return
+    if track is not None:
+        _mp_track[0] = track
+    if at_mode is not None:
+        _mp_at_mode[0] = at_mode
+    if offset is not None:
+        _mp_offset[0] = float(offset)
+    mp_obj.Stop()
+    mp_obj.SetOffset(_mp_offset[0] % 360.0)
+    mp_obj.Start()
+    _mp_active = True
+    _mp_active_obj = mp_obj
+    _mp_active_cam = cam
+    _mp_selected_id[0] = mp_obj.GetID()
+    _mp_yaw = 0.0
+    _mp_pitch = 0.0
+    _mp_prev_pos = None
+    _mp_smooth_vx = 0.0
+    _mp_smooth_vz = 0.0
+    _mp_skip_frames = 2
+    _shake_hr = 0.0
+    _shake_vt = 0.0
+    # 初期向きは地上カメラの配置角度 (GetRotate) を基準にする (0度=+X, 90度=+Z)
+    _mp_dir_angle = cam.GetRotate() * pi / 180.0
+    if _mp_at_mode[0] == 1:
+        theta = (cam.GetRotate() + _mp_offset[0]) * pi / 180.0
+        d = _gcdist[0]
+        mp_pos = cam.GetPosition()
+        NXSYS.SetGlobalCameraPos([
+            mp_pos[0], mp_pos[1], mp_pos[2],
+            mp_pos[0] + d * cos(theta), mp_pos[1], mp_pos[2] + d * sin(theta),
+        ])
+    vrmapi.LOG('[toruo] モーションパス連携開始: (ID:{}) {} -> カメラID:{} (initRot={:.1f})'.format(mp_obj.GetID(), mp_obj.GetNAME(), tid, cam.GetRotate()))
+
+
+def _stop_mp():
+    """モーションパス連携を停止（その場で通常の撮る夫くんに復帰）"""
+    global _mp_active, _mp_active_obj, _mp_active_cam, _mp_prev_pos, _mp_smooth_vx, _mp_smooth_vz, _shake_hr, _shake_vt
+    if _mp_active_obj is not None:
+        _mp_active_obj.Stop()
+    _mp_active = False
+    _mp_active_obj = None
+    _mp_active_cam = None
+    _mp_prev_pos = None
+    _mp_smooth_vx = 0.0
+    _mp_smooth_vz = 0.0
+    _shake_hr = 0.0
+    _shake_vt = 0.0
+    vrmapi.LOG('[toruo] モーションパス連携停止')
+
+
+def setup_mp(obj: vrmapi.VRMLayout, ev: str, param: dict, mp: int | str,
+             key: str | None = None, track: bool = False,
+             at_mode: str | int = 'relative', offset: float = 0.0):
+    """モーションパス連携のショートカットをセットアップします。
+
+    レイアウトのイベントハンドラ内で ``toruo.activate(obj, ev, param)`` の次の行に記述してください。::
+
+        import vrmapi
+        import toruo
+
+        def vrmevent(obj, ev, param):
+            toruo.activate(obj, ev, param)
+            toruo.setup_mp(obj, ev, param, mp=10, key='U', track=False, at_mode='relative', offset=0.0)
+
+    Args:
+        obj (vrmapi.VRMLayout): イベントハンドラが受け取るobj
+        ev (str): イベントハンドラが受け取るev
+        param (dict): イベントハンドラが受け取るparam
+        mp (int | str): モーションパスの部品IDまたは名前
+        key (str | None): Start/Stopをトグルするショートカットキー（例: 'U'）
+        track (bool): 視点atを列車追尾にする場合True（デフォルト: False）
+        at_mode (str | int): 通常時の視点方向モード。'relative'(0)=進行方向基準, 'global'(1)=グローバル方角固定
+        offset (float): Start時のオフセット角度（度数）
+    """
+    if isinstance(at_mode, str):
+        mode_val = 1 if at_mode.lower() == 'global' else 0
+    else:
+        mode_val = 1 if at_mode else 0
+
+    if ev == 'init':
+        mp_obj = LAYOUT.GetMotionPath(mp)
+        if mp_obj is None:
+            vrmapi.LOG('[toruo] モーションパス({})が見つかりません。'.format(mp))
+            return
+        if key is not None:
+            k = key.upper()
+            evuid = EVUID_TORUOMP_BASE + len(_mp_shortcuts)
+            obj.SetEventKeyDown(k, evuid)
+            _mp_shortcuts[k] = {
+                'mp_id': mp_obj.GetID(),
+                'mp_obj': mp_obj,
+                'track': track,
+                'at_mode': mode_val,
+                'offset': float(offset),
+            }
+    elif ev == 'keydown' and key is not None:
+        k = param['keycode'].upper()
+        if k == key.upper() and k in _mp_shortcuts:
+            cfg = _mp_shortcuts[k]
+            if _mp_active and _mp_active_obj is not None and _mp_active_obj.GetID() == cfg['mp_id']:
+                _stop_mp()
+            else:
+                _start_mp(cfg['mp_obj'], track=cfg['track'], at_mode=cfg['at_mode'], offset=cfg['offset'])
+
+
 def _dispgui():
     """操作パネル"""
     global _shakemode
@@ -1000,6 +1184,39 @@ def _dispgui():
         IMGUI.Text(str(_tracking_car))
         IMGUI.TreePop()
 
+    if IMGUI.TreeNode("mpctrl", "モーションパス連携"):
+        if IMGUI.Button("mplist", "MPリストを更新"):
+            _refresh_mplist()
+        if _mplist['id']:
+            for i, mpid in enumerate(_mplist['id']):
+                label = "[{}] {}".format(mpid, _mplist['name'][i])
+                IMGUI.RadioButton("mp{}".format(mpid), label, _mp_selected_id, mpid)
+        else:
+            IMGUI.Text("モーションパスがありません。")
+
+        IMGUI.Separator()
+        IMGUI.Checkbox("mptrack", "視点at: 列車追尾", _mp_track)
+        if not _mp_track[0]:
+            IMGUI.Text("通常時の視点方向")
+            IMGUI.RadioButton("mpat_rel", "パス進行方向基準", _mp_at_mode, 0)
+            IMGUI.SameLine()
+            IMGUI.RadioButton("mpat_glb", "グローバル方角固定", _mp_at_mode, 1)
+        IMGUI.SliderFloat("mpoffset", "Start時オフセット角度", _mp_offset, -180.0, 180.0)
+
+        IMGUI.Separator()
+        if _mp_active:
+            if IMGUI.Button("mpstop", "モーションパス STOP"):
+                _stop_mp()
+            if _mp_active_obj is not None:
+                IMGUI.SameLine()
+                IMGUI.Text("再生中: {}".format(_mp_active_obj.GetNAME()))
+        else:
+            if IMGUI.Button("mpstart", "モーションパス START"):
+                if _mp_selected_id[0] in _mplist['id']:
+                    idx = _mplist['id'].index(_mp_selected_id[0])
+                    _start_mp(_mplist['obj'][idx])
+        IMGUI.TreePop()
+
     if IMGUI.TreeNode("sunpos", "撮影環境設定"):
         IMGUI.Text("太陽位置")
         if IMGUI.SliderFloat('sun_longitude', '経度', _sunpos[0], -180.0, 180.0):
@@ -1088,7 +1305,7 @@ def _dispgui():
     if IMGUI.Button("closer", "メニューを閉じる"):
         global _guidisp
         _guidisp = False
-    if DEBUG:
+    if IMGUI.TreeNode("debug", "デバッグ情報"):
         pos = NXSYS.GetGlobalCameraPos()
         pos_from = pos[:3]
         pos_at = pos[3:]
@@ -1097,7 +1314,8 @@ def _dispgui():
         IMGUI.Text("Dist: {:.2f}".format(vecdistance(pos_from, pos_at)))
         IMGUI.Text("L   : {:.3f}, {:.3f}".format(NXSYS.GetGamepadAnalogStickLX(0), NXSYS.GetGamepadAnalogStickLY(0)))
         IMGUI.Text("Dash: {:.2f}".format(_dash_factor))
-    IMGUI.Text('撮る夫くん Ver.{}'.format(__version__))
+        IMGUI.TreePop()
+    IMGUI.Text(f'撮る夫くん Ver.{__version__}')
     IMGUI.End()
 
 
