@@ -70,7 +70,7 @@ except ModuleNotFoundError:
     print('VRMAPIが見つかりません。VRMNXシステムでしか動作しません。')
     raise
 
-from math import sin,cos,tan,sqrt, pi, pow, ceil,floor, atan2, exp
+from math import sin,cos,tan,sqrt, pi, pow, ceil,floor, atan2, exp, inf
 from random import triangular
 import json
 import os.path
@@ -1516,20 +1516,37 @@ def zrot_matrix3d(degree):
     return [[cos(theta), sin(theta), 0.0], [-1*sin(theta), cos(theta), 0.0], [0.0, 0.0, 1.0]]
 
 
-def sgn(x):
-    """Get sign of variable x."""
+def sgn(x: float) -> int:
+    """数値の符号を取得。
+
+    Args:
+        x (float): 対象の数値。
+
+    Returns:
+        int: -1, 0, 1 のいずれか。x < 0 の場合は -1、x == 0 の場合は 0、x > 0 の場合は 1。
+    """
     return (x > 0) - (x < 0)
 
-def clip(x, lb=None, ub=None):
-    """Clip (limit) the value of x between [lb, ub]"""
+def clip(x: float, lb: float = -inf, ub: float = inf) -> float:
+    """値を [lb, ub] の範囲に制限（クリップ）する。
+
+    Args:
+        x (float): 対象の値。
+        lb (float, optional): 下限値。既定値は ``-inf``（下限制限なし）。
+        ub (float, optional): 上限値。既定値は ``inf``（上限制限なし）。
+
+    Returns:
+        float: ``[lb, ub]`` の範囲に収められた値。
+
+    Raises:
+        ValueError: ``ub < lb`` の場合。
+    """
     if ub < lb:
         raise ValueError(f"Invalid bounds are given; lb={lb}, ub={ub}")
-    if lb is not None:
-        if x < lb:
-            return lb
-    if ub is not None:
-        if x > ub:
-            return ub
+    if x < lb:
+        return lb
+    if x > ub:
+        return ub
     return x
 
 if __name__== "__main__":
