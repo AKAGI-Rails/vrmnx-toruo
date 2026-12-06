@@ -95,11 +95,11 @@ DIRECTORY, TAIL = os.path.split(NXSYS.GetLayoutPath())
 def _default_config() -> dict:
     """空の設定ファイルを返す
     
-    撮る夫くんconfig v.3.0
+    撮る夫くんconfig v.3.1
     """
     return {
         'toruoconfig': 'toruoconfig',  # ファイル書式宣言。これがないjsonは相手にしない。
-        'version': '3.0',  # 書式バージョン宣言
+        'version': '3.1',  # 書式バージョン宣言
 
         'layouts': {
             # dict of dict - レイアウトごとの情報を保存。順不同。
@@ -117,6 +117,7 @@ def _default_config() -> dict:
             #     'gamepad': (int) #: ゲームパッドスイッチの状態（撮る夫くんでアクティブなデバイス番号。-1はOFF）
             #     'gamepad_param': {'L0_sense':[1.0], 'L0_exp':[1.0], 'R0_sense':[1.0], 'R0_exp':[1.0], 'v_sense':[1.0]} by default
             #     'aeparam': (dict) AEパラメータ
+            #     'tracking': (dict) 追尾対象編成設定
             # }
         }
     }
@@ -658,7 +659,7 @@ def _check_config(config):
     正規データに対しては何もせずそのまま返す。
     無効なデータは，空の正規データで返す。
 
-    撮る夫くんconfig - v.3.0
+    撮る夫くんconfig - v.3.1
     """
     # マジックヘッダの確認
     try:
@@ -680,10 +681,76 @@ def _check_config(config):
     return config
 
 
+def _load_tracking_config(trk):
+    """追尾対象編成設定を安全に復元する"""
+    global _fuzzytrack, _tracking_car, _tracking_trainid, _tracking_trnlen, _tracking_carnum
+    if not isinstance(trk, dict):
+        return
+
+    fuzzy = bool(trk.get('fuzzytrack', _fuzzytrack[0]))
+    _fuzzytrack[0] = fuzzy
+    _tracking_af[0] = bool(trk.get('af', _tracking_af[0]))
+
+    try:
+        _tracking_dist[0] = float(trk.get('dist', _tracking_dist[0]))
+    except (TypeError, ValueError):
+        pass
+
+    rel = trk.get('relative')
+    if isinstance(rel, dict):
+        for axis in ('x', 'y', 'z'):
+            if axis in rel:
+                raw = rel[axis][0] if isinstance(rel[axis], list) else rel[axis]
+                try:
+                    _tracking_relative[axis][0] = float(raw)
+                except (TypeError, ValueError):
+                    pass
+
+    try:
+        tid = int(trk.get('trainid', 0))
+    except (TypeError, ValueError):
+        tid = 0
+
+    if tid <= 0:
+        _tracking_trainid[0] = 0
+        _tracking_car = None
+        _tracking_trnlen = 0
+        _tracking_carnum[0] = 0
+        return
+
+    try:
+        trn = LAYOUT.GetTrain(tid)
+        if trn is None or trn.GetDummyMode():
+            raise RuntimeError("Invalid or dummy train")
+        trnlen = int(trn.GetNumberOfCars())
+        if trnlen <= 0:
+            raise RuntimeError("Train has no cars")
+        carnum_val = float(trk.get('carnum', 1))
+        carnum_val = max(1.0, min(float(trnlen), carnum_val))
+        if fuzzy:
+            carnum_final = carnum_val
+            car_idx = int(round(carnum_val)) - 1
+        else:
+            carnum_final = int(round(carnum_val))
+            car_idx = carnum_final - 1
+        car_idx = max(0, min(trnlen - 1, car_idx))
+        car = trn.GetCar(car_idx)
+        _tracking_trainid[0] = tid
+        _tracking_trnlen = trnlen
+        _tracking_carnum[0] = carnum_final
+        _tracking_car = car
+    except (RuntimeError, AttributeError, IndexError, TypeError, ValueError) as e:
+        vrmapi.LOG("[Toruo Warning] 追尾対象編成(ID:{})を復元できませんでした: {}".format(tid, e))
+        _tracking_trainid[0] = 0
+        _tracking_car = None
+        _tracking_trnlen = 0
+        _tracking_carnum[0] = 0
+
+
 def _load_config(filename=os.path.join(DIRECTORY, 'toruo.json')):
     """保存済み撮る夫くんを読み込み
 
-    撮る夫くんconfig - v.3.0
+    撮る夫くんconfig - v.3.1
     
     レイアウトと同じディレクトリの toruo.json を探し，存在すればデータを読み込みます。
     """
@@ -726,6 +793,9 @@ def _load_config(filename=os.path.join(DIRECTORY, 'toruo.json')):
         _aeparam = lay.get('aeparam', {})
         for k,v in DEFAULT_AEPARAM.items():
             _aeparam.setdefault(k,v)
+
+        # 追尾対象編成設定
+        _load_tracking_config(lay.get('tracking'))
         
         # ゲームパッドの設定をロードして復活
         gp = lay.get('gamepad', -1)
@@ -743,10 +813,11 @@ def _load_config(filename=os.path.join(DIRECTORY, 'toruo.json')):
 def _save_config(filename=os.path.join(DIRECTORY, 'toruo.json')):
     """撮る夫くん保存状況をファイルに書き出し
     
-    撮る夫くんconfig - v.3.0
+    撮る夫くんconfig - v.3.1
     """
     global _config
     config = _check_config(_config)
+    config['version'] = '3.1'
 
     config['layouts'][TAIL] = {
             'filename': TAIL,  # ビュワーが開いているファイルとこの値で一致判定する。
@@ -760,7 +831,19 @@ def _save_config(filename=os.path.join(DIRECTORY, 'toruo.json')):
             'gamepad': _gamepad_sw[0],
             'gamepad_param': _gamepad_param,
 
-            'aeparam': _aeparam
+            'aeparam': _aeparam,
+            'tracking': {
+                'trainid': _tracking_trainid[0],
+                'carnum': _tracking_carnum[0],
+                'dist': _tracking_dist[0],
+                'relative': {
+                    'x': _tracking_relative['x'][0],
+                    'y': _tracking_relative['y'][0],
+                    'z': _tracking_relative['z'][0],
+                },
+                'af': _tracking_af[0],
+                'fuzzytrack': _fuzzytrack[0],
+            },
         }
     _config = config  # グローバルに書き戻す
     with open(filename, 'w') as js:
@@ -1181,6 +1264,8 @@ def _dispgui():
                 IMGUI.SliderFloat('following_rel_theta', "水平角度", _following_relpos['theta'], -180.0, 180.0)
                 IMGUI.SliderFloat('following_rel_phi', "垂直角度", _following_relpos['phi'], -85.0, 85.0)
                 IMGUI.TreePop()
+        if IMGUI.Button("save_tracking", "追尾設定保存"):
+            _save_config()
         IMGUI.Text(str(_tracking_car))
         IMGUI.TreePop()
 
