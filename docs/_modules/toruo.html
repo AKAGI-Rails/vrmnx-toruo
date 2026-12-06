@@ -45,10 +45,10 @@
   
   
   
-    <title>toruo &#8212; 撮る夫くん 3.5.1 ドキュメント</title>
+    <title>toruo &#8212; 撮る夫くん 3.6.0 ドキュメント</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
-    <script src="../_static/documentation_options.js?v=fc54153e"></script>
+    <script src="../_static/documentation_options.js?v=ca534fcc"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/translations.js?v=4755f45a"></script>
@@ -77,7 +77,7 @@
   <nav class="md-header-nav md-grid">
     <div class="md-flex navheader">
       <div class="md-flex__cell md-flex__cell--shrink">
-        <a href="../index.html" title="撮る夫くん 3.5.1 ドキュメント"
+        <a href="../index.html" title="撮る夫くん 3.6.0 ドキュメント"
            class="md-header-nav__button md-logo">
           
             <i class="md-icon">videocam</i>
@@ -163,7 +163,7 @@
   <nav class="md-tabs" data-md-component="tabs">
     <div class="md-tabs__inner md-grid">
       <ul class="md-tabs__list">
-          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">撮る夫くん 3.5.1 ドキュメント</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">撮る夫くん 3.6.0 ドキュメント</a></li>
           <li class="md-tabs__item"><a href="index.html" class="md-tabs__link">モジュールコード</a></li>
       </ul>
     </div>
@@ -176,13 +176,13 @@
               <div class="md-sidebar__inner">
                 <nav class="md-nav md-nav--primary" data-md-level="0">
   <label class="md-nav__title md-nav__title--site" for="__drawer">
-    <a href="../index.html" title="撮る夫くん 3.5.1 ドキュメント" class="md-nav__button md-logo">
+    <a href="../index.html" title="撮る夫くん 3.6.0 ドキュメント" class="md-nav__button md-logo">
       
         <i class="md-icon">videocam</i>
       
     </a>
     <a href="../index.html"
-       title="撮る夫くん 3.5.1 ドキュメント">撮る夫くん</a>
+       title="撮る夫くん 3.6.0 ドキュメント">撮る夫くん</a>
   </label>
     <div class="md-nav__source">
       <a href="https://github.com/AKAGI-Rails/vrmnx-toruo" title="Go to repository" class="md-source" data-md-source="github">
@@ -349,9 +349,9 @@
 <span class="sd">"""</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'DEBUG'</span><span class="p">,</span> <span class="s1">'dFOV'</span><span class="p">,</span> <span class="s1">'dRot'</span><span class="p">,</span> <span class="s1">'dMov'</span><span class="p">,</span> <span class="s1">'shake_factor'</span><span class="p">,</span> <span class="s1">'shake_freq'</span><span class="p">,</span>
-           <span class="s1">'activate'</span><span class="p">,</span> <span class="s1">'set_toruo'</span><span class="p">,</span> <span class="s1">'jump_toruo'</span><span class="p">,</span> <span class="s1">'setfactor'</span><span class="p">,</span> <span class="s1">'setshakemode'</span><span class="p">,</span> <span class="s1">'set_gcdist'</span><span class="p">,</span>
+           <span class="s1">'activate'</span><span class="p">,</span> <span class="s1">'setup_mp'</span><span class="p">,</span> <span class="s1">'set_toruo'</span><span class="p">,</span> <span class="s1">'jump_toruo'</span><span class="p">,</span> <span class="s1">'setfactor'</span><span class="p">,</span> <span class="s1">'setshakemode'</span><span class="p">,</span> <span class="s1">'set_gcdist'</span><span class="p">,</span>
            <span class="s1">'screenshot'</span><span class="p">]</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'3.5.1'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'3.6.0'</span>
 <span class="n">__author__</span> <span class="o">=</span> <span class="s2">"AKAGI"</span>
 
 <span class="k">try</span><span class="p">:</span>
@@ -361,7 +361,7 @@
     <span class="nb">print</span><span class="p">(</span><span class="s1">'VRMAPIが見つかりません。VRMNXシステムでしか動作しません。'</span><span class="p">)</span>
     <span class="k">raise</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sin</span><span class="p">,</span><span class="n">cos</span><span class="p">,</span><span class="n">tan</span><span class="p">,</span><span class="n">sqrt</span><span class="p">,</span> <span class="n">pi</span><span class="p">,</span> <span class="nb">pow</span><span class="p">,</span> <span class="n">ceil</span><span class="p">,</span><span class="n">floor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sin</span><span class="p">,</span><span class="n">cos</span><span class="p">,</span><span class="n">tan</span><span class="p">,</span><span class="n">sqrt</span><span class="p">,</span> <span class="n">pi</span><span class="p">,</span> <span class="nb">pow</span><span class="p">,</span> <span class="n">ceil</span><span class="p">,</span><span class="n">floor</span><span class="p">,</span> <span class="n">atan2</span><span class="p">,</span> <span class="n">exp</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">random</span><span class="w"> </span><span class="kn">import</span> <span class="n">triangular</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os.path</span>
@@ -386,11 +386,11 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_default_config</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""空の設定ファイルを返す</span>
 <span class="sd">    </span>
-<span class="sd">    撮る夫くんconfig v.3.0</span>
+<span class="sd">    撮る夫くんconfig v.3.1</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="p">{</span>
         <span class="s1">'toruoconfig'</span><span class="p">:</span> <span class="s1">'toruoconfig'</span><span class="p">,</span>  <span class="c1"># ファイル書式宣言。これがないjsonは相手にしない。</span>
-        <span class="s1">'version'</span><span class="p">:</span> <span class="s1">'3.0'</span><span class="p">,</span>  <span class="c1"># 書式バージョン宣言</span>
+        <span class="s1">'version'</span><span class="p">:</span> <span class="s1">'3.1'</span><span class="p">,</span>  <span class="c1"># 書式バージョン宣言</span>
 
         <span class="s1">'layouts'</span><span class="p">:</span> <span class="p">{</span>
             <span class="c1"># dict of dict - レイアウトごとの情報を保存。順不同。</span>
@@ -408,6 +408,7 @@
             <span class="c1">#     'gamepad': (int) #: ゲームパッドスイッチの状態（撮る夫くんでアクティブなデバイス番号。-1はOFF）</span>
             <span class="c1">#     'gamepad_param': {'L0_sense':[1.0], 'L0_exp':[1.0], 'R0_sense':[1.0], 'R0_exp':[1.0], 'v_sense':[1.0]} by default</span>
             <span class="c1">#     'aeparam': (dict) AEパラメータ</span>
+            <span class="c1">#     'tracking': (dict) 追尾対象編成設定</span>
             <span class="c1"># }</span>
         <span class="p">}</span>
     <span class="p">}</span>
@@ -463,6 +464,25 @@
 <span class="c1"># 追い撮りモード</span>
 <span class="n">_following_relpos</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'r'</span><span class="p">:[</span><span class="mf">256.0</span><span class="p">],</span> <span class="s1">'theta'</span><span class="p">:[</span><span class="mf">0.0</span><span class="p">],</span> <span class="s1">'phi'</span><span class="p">:[</span><span class="mf">0.0</span><span class="p">]}</span>  <span class="c1"># r:動径, theta:水平角, phi:垂直角  角度はdegree</span>
 
+<span class="c1"># モーションパス連携</span>
+<span class="n">_mplist</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'obj'</span><span class="p">:</span> <span class="p">[],</span> <span class="s1">'id'</span><span class="p">:</span> <span class="p">[],</span> <span class="s1">'name'</span><span class="p">:</span> <span class="p">[]}</span>
+<span class="n">_mp_active</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">_mp_active_obj</span><span class="p">:</span> <span class="n">vrmapi</span><span class="o">.</span><span class="n">VRMMotionPath</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">_mp_active_cam</span><span class="p">:</span> <span class="n">vrmapi</span><span class="o">.</span><span class="n">VRMCamera</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">_mp_selected_id</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">_mp_track</span> <span class="o">=</span> <span class="p">[</span><span class="kc">False</span><span class="p">]</span>     <span class="c1"># False: 通常, True: 列車追尾</span>
+<span class="n">_mp_at_mode</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span>       <span class="c1"># 0: モーションパス進行方向に対する相対角度, 1: グローバル座標系内で一定の方角</span>
+<span class="n">_mp_offset</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span>      <span class="c1"># Start時オフセット角度（deg）</span>
+<span class="n">_mp_yaw</span> <span class="o">=</span> <span class="mf">0.0</span>           <span class="c1"># ゲームパッド首振り（水平角度, rad）</span>
+<span class="n">_mp_pitch</span> <span class="o">=</span> <span class="mf">0.0</span>         <span class="c1"># ゲームパッド首振り（垂直角度, rad）</span>
+<span class="n">_mp_prev_pos</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># 前フレームのMPカメラ座標（進行方向算出用）</span>
+<span class="n">_mp_dir_angle</span> <span class="o">=</span> <span class="mf">0.0</span>     <span class="c1"># MP進行方向の水平角（rad）</span>
+<span class="n">_mp_smooth_vx</span> <span class="o">=</span> <span class="mf">0.0</span>     <span class="c1"># 進行方向ベクトルの指数平滑X成分</span>
+<span class="n">_mp_smooth_vz</span> <span class="o">=</span> <span class="mf">0.0</span>     <span class="c1"># 進行方向ベクトルの指数平滑Z成分</span>
+<span class="n">_mp_skip_frames</span> <span class="o">=</span> <span class="mi">2</span>     <span class="c1"># Start直後の位置ワープを無視するためのスキップフレーム数</span>
+<span class="n">_MP_SMOOTH_TAU</span> <span class="o">=</span> <span class="mf">0.15</span>   <span class="c1"># 指数平滑化の時定数（秒）</span>
+<span class="n">_mp_shortcuts</span> <span class="o">=</span> <span class="p">{}</span>      <span class="c1"># key(str): {'mp_id': int, 'mp_obj': VRMMotionPath, 'track': bool, 'at_mode': int, 'offset': float}</span>
+
 <span class="c1"># ゲームパッドFLG</span>
 <span class="n">_GPlist</span> <span class="o">=</span> <span class="p">[</span><span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">]</span>  <span class="c1">#: 接続されているとTrue </span>
 <span class="n">_gamepad_sw</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>  <span class="c1">#: -1で無効、0-3で撮る夫くんで使用するゲームパッドのデバイス番号</span>
@@ -481,6 +501,7 @@
 <span class="n">EVUID_TORUOFRAME</span> <span class="o">=</span> <span class="mi">1060000</span>
 <span class="n">EVUID_TORUOSWITCH</span> <span class="o">=</span> <span class="mi">1060001</span>
 <span class="n">EVUID_TORUOSHAKE</span> <span class="o">=</span> <span class="mi">1060101</span>
+<span class="n">EVUID_TORUOMP_BASE</span> <span class="o">=</span> <span class="mi">1060200</span>
 
 
 <span class="c1"># マイピクチャを取得（スクリーンショットの保存先）</span>
@@ -529,6 +550,7 @@
         <span class="n">refresh_GPlist</span><span class="p">()</span>
         <span class="n">_load_config</span><span class="p">()</span>
         <span class="n">_refresh_trainlist</span><span class="p">()</span>
+        <span class="n">_refresh_mplist</span><span class="p">()</span>
         <span class="n">vrmapi</span><span class="o">.</span><span class="n">LOG</span><span class="p">(</span><span class="s1">'撮る夫くん(Ver.</span><span class="si">{}</span><span class="s1">) stand by. </span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">__version__</span><span class="p">,</span> <span class="n">DIRECTORY</span><span class="p">))</span>
         <span class="c1">#print(MYPICTURES)</span>
         <span class="k">return</span>
@@ -562,29 +584,39 @@
     <span class="k">global</span> <span class="n">_shake_vt</span>
     <span class="k">global</span> <span class="n">_dash_factor</span>
     <span class="k">global</span> <span class="n">_depth</span>
+    <span class="k">global</span> <span class="n">_mp_yaw</span>
+    <span class="k">global</span> <span class="n">_mp_pitch</span>
+    <span class="k">global</span> <span class="n">_mp_prev_pos</span>
+    <span class="k">global</span> <span class="n">_mp_dir_angle</span>
+    <span class="k">global</span> <span class="n">_mp_smooth_vx</span>
+    <span class="k">global</span> <span class="n">_mp_smooth_vz</span>
+    <span class="k">global</span> <span class="n">_mp_skip_frames</span>
 
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    # キー操作の処理</span>
-<span class="sd">    # ズームイン</span>
-<span class="sd">    stat = NXSYS.GetKeyStat('E') + NXSYS.GetKeyStat('W') + NXSYS.GetKeyStat('R') + 3.0</span>
-<span class="sd">    if stat &gt; 0.0:</span>
-<span class="sd">        _zoom(-1, ftime)</span>
+    <span class="k">if</span> <span class="n">_mp_active</span> <span class="ow">and</span> <span class="n">_mp_active_cam</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># MPカメラの座標を取得して，グローバルカメラのfrom座標に反映</span>
+        <span class="n">mp_pos</span> <span class="o">=</span> <span class="n">_mp_active_cam</span><span class="o">.</span><span class="n">GetPosition</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">_mp_skip_frames</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">_mp_skip_frames</span> <span class="o">-=</span> <span class="mi">1</span>
+        <span class="k">elif</span> <span class="n">_mp_prev_pos</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">vx</span> <span class="o">=</span> <span class="n">mp_pos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">_mp_prev_pos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+            <span class="n">vz</span> <span class="o">=</span> <span class="n">mp_pos</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">_mp_prev_pos</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">vx</span> <span class="o">*</span> <span class="n">vx</span> <span class="o">+</span> <span class="n">vz</span> <span class="o">*</span> <span class="n">vz</span> <span class="o">&gt;</span> <span class="mf">1e-6</span><span class="p">:</span>
+                <span class="n">vx_s</span> <span class="o">=</span> <span class="n">vx</span> <span class="o">/</span> <span class="n">ftime</span> <span class="k">if</span> <span class="n">ftime</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="n">vx</span>
+                <span class="n">vz_s</span> <span class="o">=</span> <span class="n">vz</span> <span class="o">/</span> <span class="n">ftime</span> <span class="k">if</span> <span class="n">ftime</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="n">vz</span>
+                <span class="k">if</span> <span class="n">_mp_smooth_vx</span> <span class="o">==</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">_mp_smooth_vz</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+                    <span class="n">_mp_smooth_vx</span> <span class="o">=</span> <span class="n">vx_s</span>
+                    <span class="n">_mp_smooth_vz</span> <span class="o">=</span> <span class="n">vz_s</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">alpha</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">ftime</span> <span class="o">/</span> <span class="n">_MP_SMOOTH_TAU</span><span class="p">)</span> <span class="k">if</span> <span class="n">ftime</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="k">else</span> <span class="mf">0.2</span>
+                    <span class="n">_mp_smooth_vx</span> <span class="o">+=</span> <span class="n">alpha</span> <span class="o">*</span> <span class="p">(</span><span class="n">vx_s</span> <span class="o">-</span> <span class="n">_mp_smooth_vx</span><span class="p">)</span>
+                    <span class="n">_mp_smooth_vz</span> <span class="o">+=</span> <span class="n">alpha</span> <span class="o">*</span> <span class="p">(</span><span class="n">vz_s</span> <span class="o">-</span> <span class="n">_mp_smooth_vz</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">_mp_smooth_vx</span> <span class="o">*</span> <span class="n">_mp_smooth_vx</span> <span class="o">+</span> <span class="n">_mp_smooth_vz</span> <span class="o">*</span> <span class="n">_mp_smooth_vz</span> <span class="o">&gt;</span> <span class="mf">1e-6</span><span class="p">:</span>
+                    <span class="n">_mp_dir_angle</span> <span class="o">=</span> <span class="n">atan2</span><span class="p">(</span><span class="n">_mp_smooth_vz</span><span class="p">,</span> <span class="n">_mp_smooth_vx</span><span class="p">)</span>
+        <span class="n">_mp_prev_pos</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">mp_pos</span><span class="p">)</span>
+        <span class="n">dir_vec</span> <span class="o">=</span> <span class="p">[</span><span class="n">campos</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">-</span><span class="n">campos</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">campos</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="o">-</span><span class="n">campos</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">campos</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="o">-</span><span class="n">campos</span><span class="p">[</span><span class="mi">2</span><span class="p">]]</span>
+        <span class="n">campos</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">mp_pos</span>
+        <span class="n">campos</span><span class="p">[</span><span class="mi">3</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span> <span class="o">=</span> <span class="n">vecadd</span><span class="p">(</span><span class="n">mp_pos</span><span class="p">,</span> <span class="n">dir_vec</span><span class="p">)</span>
 
-<span class="sd">    # ズームアウト</span>
-<span class="sd">    stat = NXSYS.GetKeyStat('S') + NXSYS.GetKeyStat('D') + NXSYS.GetKeyStat('F') + 3.0</span>
-<span class="sd">    if stat &gt; 0.0:</span>
-<span class="sd">        _zoom(1, ftime)</span>
-
-<span class="sd">    # 左回転</span>
-<span class="sd">    stat = NXSYS.GetKeyStat('W') + NXSYS.GetKeyStat('S') + 2.0</span>
-<span class="sd">    if stat &gt; 0.0:</span>
-<span class="sd">        _rotate(campos, -1, ftime)</span>
-
-<span class="sd">    # 右回転</span>
-<span class="sd">    stat = NXSYS.GetKeyStat('R') + NXSYS.GetKeyStat('F') + 2.0</span>
-<span class="sd">    if stat &gt; 0.0:</span>
-<span class="sd">        _rotate(campos, 1, ftime)</span>
-<span class="sd">    """</span>
     <span class="c1"># ゲームパッド操作</span>
     <span class="k">if</span> <span class="n">_gamepad_sw</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">]:</span>
         <span class="n">gp</span> <span class="o">=</span> <span class="n">_gamepad_sw</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># ゲームパッドを取得</span>
@@ -593,7 +625,22 @@
         <span class="k">if</span> <span class="n">NXSYS</span><span class="o">.</span><span class="n">GetGamepadB</span><span class="p">(</span><span class="n">gp</span><span class="p">):</span>
             <span class="n">screenshot</span><span class="p">()</span>
 
-        <span class="k">if</span> <span class="n">_toruomode</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>  <span class="c1"># 追い撮りモード以外</span>
+        <span class="k">if</span> <span class="n">_mp_active</span><span class="p">:</span>
+            <span class="c1"># MP制御中は移動無効、列車追尾時を除き首振り可能</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">_mp_track</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+                <span class="n">RX</span> <span class="o">=</span> <span class="n">NXSYS</span><span class="o">.</span><span class="n">GetGamepadAnalogStickRX</span><span class="p">(</span><span class="n">gp</span><span class="p">)</span>
+                <span class="n">RY</span> <span class="o">=</span> <span class="n">NXSYS</span><span class="o">.</span><span class="n">GetGamepadAnalogStickRY</span><span class="p">(</span><span class="n">gp</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">_mp_at_mode</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">RX</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">100</span><span class="p">:</span>
+                        <span class="n">_mp_yaw</span> <span class="o">+=</span> <span class="n">adjust_analogR</span><span class="p">(</span><span class="n">RX</span><span class="p">)</span> <span class="o">*</span> <span class="n">dRot</span> <span class="o">*</span> <span class="n">ftime</span>
+                    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">RY</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">100</span><span class="p">:</span>
+                        <span class="n">_mp_pitch</span> <span class="o">=</span> <span class="n">clip</span><span class="p">(</span><span class="n">_mp_pitch</span> <span class="o">+</span> <span class="n">adjust_analogR</span><span class="p">(</span><span class="n">RY</span><span class="p">)</span> <span class="o">*</span> <span class="n">_gamepad_RYsgn</span> <span class="o">*</span> <span class="n">dRot</span> <span class="o">*</span> <span class="n">ftime</span><span class="p">,</span> <span class="o">-</span><span class="n">pi</span><span class="o">/</span><span class="mi">2</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">,</span> <span class="n">pi</span><span class="o">/</span><span class="mi">2</span> <span class="o">-</span> <span class="mf">0.05</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">RX</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">100</span><span class="p">:</span>
+                        <span class="n">_rotate</span><span class="p">(</span><span class="n">campos</span><span class="p">,</span> <span class="n">adjust_analogR</span><span class="p">(</span><span class="n">RX</span><span class="p">),</span> <span class="n">ftime</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">RY</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">100</span><span class="p">:</span>
+                        <span class="n">_rotatevt</span><span class="p">(</span><span class="n">campos</span><span class="p">,</span> <span class="n">adjust_analogR</span><span class="p">(</span><span class="n">RY</span><span class="p">)</span> <span class="o">*</span> <span class="n">_gamepad_RYsgn</span><span class="p">,</span> <span class="n">ftime</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">_toruomode</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>  <span class="c1"># 追い撮りモード以外</span>
             <span class="c1"># ダッシュ処理</span>
             <span class="k">if</span> <span class="n">NXSYS</span><span class="o">.</span><span class="n">GetGamepadA</span><span class="p">(</span><span class="n">gp</span><span class="p">):</span>
                 <span class="n">_dash_factor</span> <span class="o">+=</span> <span class="n">DASH_DIFF</span> <span class="o">*</span> <span class="n">ftime</span>
@@ -658,17 +705,28 @@
             <span class="n">_depth</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">clip</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
             <span class="n">_focus</span><span class="p">()</span>
 
+    <span class="c1"># MP通常視点（進行方向に対する相対角度モード）</span>
+    <span class="n">is_mp_rel</span> <span class="o">=</span> <span class="n">_mp_active</span> <span class="ow">and</span> <span class="n">_mp_active_cam</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">_mp_track</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">and</span> <span class="n">_mp_at_mode</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="k">if</span> <span class="n">is_mp_rel</span><span class="p">:</span>
+        <span class="n">theta</span> <span class="o">=</span> <span class="n">_mp_dir_angle</span> <span class="o">+</span> <span class="p">(</span><span class="n">_mp_offset</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">pi</span> <span class="o">/</span> <span class="mf">180.0</span><span class="p">)</span> <span class="o">+</span> <span class="n">_mp_yaw</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">_gcdist</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">dx</span> <span class="o">=</span> <span class="n">d</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">_mp_pitch</span><span class="p">)</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
+        <span class="n">dy</span> <span class="o">=</span> <span class="n">d</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">_mp_pitch</span><span class="p">)</span>
+        <span class="n">dz</span> <span class="o">=</span> <span class="n">d</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">_mp_pitch</span><span class="p">)</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
+        <span class="n">campos</span><span class="p">[</span><span class="mi">3</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">campos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">dx</span><span class="p">,</span> <span class="n">campos</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">dy</span><span class="p">,</span> <span class="n">campos</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">dz</span><span class="p">]</span>
+
     <span class="c1"># 追尾処理</span>
     <span class="n">istracking</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># 初期化</span>
 
-    <span class="k">if</span> <span class="n">_toruomode</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">_tracking_car</span><span class="p">:</span>
+    <span class="n">is_mp_track</span> <span class="o">=</span> <span class="n">_mp_active</span> <span class="ow">and</span> <span class="n">_mp_track</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">is_mp_track</span> <span class="ow">or</span> <span class="p">(</span><span class="ow">not</span> <span class="n">_mp_active</span> <span class="ow">and</span> <span class="n">_toruomode</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">))</span> <span class="ow">and</span> <span class="n">_tracking_car</span><span class="p">:</span>
         <span class="c1"># 追尾モード時</span>
         <span class="k">if</span> <span class="n">_fuzzytrack</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
             <span class="n">tgtpos</span> <span class="o">=</span> <span class="n">_tracktargetpos_fuzzy</span><span class="p">(</span><span class="n">_tracking_trainid</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">_tracking_carnum</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">tgtpos</span> <span class="o">=</span> <span class="n">_getcarworldpos</span><span class="p">(</span><span class="n">car</span><span class="o">=</span><span class="n">_tracking_car</span><span class="p">)</span>
         <span class="n">dist</span> <span class="o">=</span> <span class="n">vecdistance</span><span class="p">(</span><span class="n">campos</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">3</span><span class="p">],</span> <span class="n">tgtpos</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">dist</span> <span class="o">&lt;</span> <span class="n">_tracking_dist</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+        <span class="k">if</span> <span class="n">is_mp_track</span> <span class="ow">or</span> <span class="n">dist</span> <span class="o">&lt;</span> <span class="n">_tracking_dist</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
             <span class="n">istracking</span> <span class="o">=</span> <span class="kc">True</span>
             <span class="n">campos</span><span class="p">[</span><span class="mi">3</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span> <span class="o">=</span> <span class="n">tgtpos</span>
             <span class="k">if</span> <span class="n">_tracking_af</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
@@ -678,7 +736,7 @@
                 <span class="c1">#_blur[0] = 2*(135.0-_fov[0])/125.0</span>
                 <span class="n">_focus</span><span class="p">()</span>
 
-    <span class="k">if</span> <span class="n">_toruomode</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">_tracking_car</span><span class="p">:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_mp_active</span> <span class="ow">and</span> <span class="n">_toruomode</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">_tracking_car</span><span class="p">:</span>
         <span class="c1"># 追い撮りモード時</span>
         <span class="c1"># atの取得</span>
         <span class="k">if</span> <span class="n">_fuzzytrack</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
@@ -708,17 +766,16 @@
     
     <span class="c1"># ブレ計算</span>
     <span class="k">if</span> <span class="n">_shakemode</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
-        <span class="k">if</span> <span class="n">istracking</span><span class="p">:</span>
-            <span class="n">_shake_hr</span> <span class="o">+=</span> <span class="n">_shake_dhr</span> <span class="o">*</span> <span class="n">dRot</span> <span class="o">*</span> <span class="n">ftime</span>
-            <span class="n">_shake_vt</span> <span class="o">+=</span> <span class="n">_shake_dvt</span> <span class="o">*</span> <span class="n">dRot</span> <span class="o">*</span> <span class="n">ftime</span>
+        <span class="k">if</span> <span class="n">istracking</span> <span class="ow">or</span> <span class="n">is_mp_rel</span><span class="p">:</span>
+            <span class="n">_shake_hr</span> <span class="o">+=</span> <span class="n">_shake_dhr</span> <span class="o">*</span> <span class="n">ftime</span>
+            <span class="n">_shake_vt</span> <span class="o">+=</span> <span class="n">_shake_dvt</span> <span class="o">*</span> <span class="n">ftime</span>
             <span class="n">_rotate</span><span class="p">(</span><span class="n">campos</span><span class="p">,</span> <span class="n">_shake_hr</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
             <span class="n">_rotatevt</span><span class="p">(</span><span class="n">campos</span><span class="p">,</span> <span class="n">_shake_vt</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">_rotate</span><span class="p">(</span><span class="n">campos</span><span class="p">,</span> <span class="n">_shake_dhr</span><span class="p">,</span> <span class="n">ftime</span><span class="p">)</span>
             <span class="n">_rotatevt</span><span class="p">(</span><span class="n">campos</span><span class="p">,</span> <span class="n">_shake_dvt</span><span class="p">,</span> <span class="n">ftime</span><span class="p">)</span>
             
-    <span class="n">NXSYS</span><span class="o">.</span><span class="n">SetGlobalCameraPos</span><span class="p">(</span><span class="n">campos</span><span class="p">)</span>
-    <span class="n">LOG</span><span class="p">(</span><span class="s1">'Toruo OK'</span><span class="p">)</span></div>
+    <span class="n">NXSYS</span><span class="o">.</span><span class="n">SetGlobalCameraPos</span><span class="p">(</span><span class="n">campos</span><span class="p">)</span></div>
 
 
 
@@ -911,7 +968,7 @@
 <span class="sd">    正規データに対しては何もせずそのまま返す。</span>
 <span class="sd">    無効なデータは，空の正規データで返す。</span>
 
-<span class="sd">    撮る夫くんconfig - v.3.0</span>
+<span class="sd">    撮る夫くんconfig - v.3.1</span>
 <span class="sd">    """</span>
     <span class="c1"># マジックヘッダの確認</span>
     <span class="k">try</span><span class="p">:</span>
@@ -933,10 +990,76 @@
     <span class="k">return</span> <span class="n">config</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_load_tracking_config</span><span class="p">(</span><span class="n">trk</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""追尾対象編成設定を安全に復元する"""</span>
+    <span class="k">global</span> <span class="n">_fuzzytrack</span><span class="p">,</span> <span class="n">_tracking_car</span><span class="p">,</span> <span class="n">_tracking_trainid</span><span class="p">,</span> <span class="n">_tracking_trnlen</span><span class="p">,</span> <span class="n">_tracking_carnum</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">trk</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="k">return</span>
+
+    <span class="n">fuzzy</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">trk</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'fuzzytrack'</span><span class="p">,</span> <span class="n">_fuzzytrack</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+    <span class="n">_fuzzytrack</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">fuzzy</span>
+    <span class="n">_tracking_af</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">trk</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'af'</span><span class="p">,</span> <span class="n">_tracking_af</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">_tracking_dist</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">trk</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'dist'</span><span class="p">,</span> <span class="n">_tracking_dist</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+    <span class="n">rel</span> <span class="o">=</span> <span class="n">trk</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'relative'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">rel</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">axis</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'x'</span><span class="p">,</span> <span class="s1">'y'</span><span class="p">,</span> <span class="s1">'z'</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">axis</span> <span class="ow">in</span> <span class="n">rel</span><span class="p">:</span>
+                <span class="n">raw</span> <span class="o">=</span> <span class="n">rel</span><span class="p">[</span><span class="n">axis</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">rel</span><span class="p">[</span><span class="n">axis</span><span class="p">],</span> <span class="nb">list</span><span class="p">)</span> <span class="k">else</span> <span class="n">rel</span><span class="p">[</span><span class="n">axis</span><span class="p">]</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="n">_tracking_relative</span><span class="p">[</span><span class="n">axis</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+                <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+                    <span class="k">pass</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">tid</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">trk</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'trainid'</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+        <span class="n">tid</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">if</span> <span class="n">tid</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">_tracking_trainid</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">_tracking_car</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">_tracking_trnlen</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">_tracking_carnum</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">return</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">trn</span> <span class="o">=</span> <span class="n">LAYOUT</span><span class="o">.</span><span class="n">GetTrain</span><span class="p">(</span><span class="n">tid</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">trn</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">trn</span><span class="o">.</span><span class="n">GetDummyMode</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Invalid or dummy train"</span><span class="p">)</span>
+        <span class="n">trnlen</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">trn</span><span class="o">.</span><span class="n">GetNumberOfCars</span><span class="p">())</span>
+        <span class="k">if</span> <span class="n">trnlen</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"Train has no cars"</span><span class="p">)</span>
+        <span class="n">carnum_val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">trk</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'carnum'</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="n">carnum_val</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">trnlen</span><span class="p">),</span> <span class="n">carnum_val</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">fuzzy</span><span class="p">:</span>
+            <span class="n">carnum_final</span> <span class="o">=</span> <span class="n">carnum_val</span>
+            <span class="n">car_idx</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">carnum_val</span><span class="p">))</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">carnum_final</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">carnum_val</span><span class="p">))</span>
+            <span class="n">car_idx</span> <span class="o">=</span> <span class="n">carnum_final</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="n">car_idx</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">trnlen</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">car_idx</span><span class="p">))</span>
+        <span class="n">car</span> <span class="o">=</span> <span class="n">trn</span><span class="o">.</span><span class="n">GetCar</span><span class="p">(</span><span class="n">car_idx</span><span class="p">)</span>
+        <span class="n">_tracking_trainid</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">tid</span>
+        <span class="n">_tracking_trnlen</span> <span class="o">=</span> <span class="n">trnlen</span>
+        <span class="n">_tracking_carnum</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">carnum_final</span>
+        <span class="n">_tracking_car</span> <span class="o">=</span> <span class="n">car</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">RuntimeError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">,</span> <span class="ne">IndexError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="n">vrmapi</span><span class="o">.</span><span class="n">LOG</span><span class="p">(</span><span class="s2">"[Toruo Warning] 追尾対象編成(ID:</span><span class="si">{}</span><span class="s2">)を復元できませんでした: </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">tid</span><span class="p">,</span> <span class="n">e</span><span class="p">))</span>
+        <span class="n">_tracking_trainid</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">_tracking_car</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">_tracking_trnlen</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">_tracking_carnum</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_load_config</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIRECTORY</span><span class="p">,</span> <span class="s1">'toruo.json'</span><span class="p">)):</span>
 <span class="w">    </span><span class="sd">"""保存済み撮る夫くんを読み込み</span>
 
-<span class="sd">    撮る夫くんconfig - v.3.0</span>
+<span class="sd">    撮る夫くんconfig - v.3.1</span>
 <span class="sd">    </span>
 <span class="sd">    レイアウトと同じディレクトリの toruo.json を探し，存在すればデータを読み込みます。</span>
 <span class="sd">    """</span>
@@ -979,6 +1102,9 @@
         <span class="n">_aeparam</span> <span class="o">=</span> <span class="n">lay</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'aeparam'</span><span class="p">,</span> <span class="p">{})</span>
         <span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">v</span> <span class="ow">in</span> <span class="n">DEFAULT_AEPARAM</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
             <span class="n">_aeparam</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="n">v</span><span class="p">)</span>
+
+        <span class="c1"># 追尾対象編成設定</span>
+        <span class="n">_load_tracking_config</span><span class="p">(</span><span class="n">lay</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'tracking'</span><span class="p">))</span>
         
         <span class="c1"># ゲームパッドの設定をロードして復活</span>
         <span class="n">gp</span> <span class="o">=</span> <span class="n">lay</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'gamepad'</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
@@ -996,10 +1122,11 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_save_config</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIRECTORY</span><span class="p">,</span> <span class="s1">'toruo.json'</span><span class="p">)):</span>
 <span class="w">    </span><span class="sd">"""撮る夫くん保存状況をファイルに書き出し</span>
 <span class="sd">    </span>
-<span class="sd">    撮る夫くんconfig - v.3.0</span>
+<span class="sd">    撮る夫くんconfig - v.3.1</span>
 <span class="sd">    """</span>
     <span class="k">global</span> <span class="n">_config</span>
     <span class="n">config</span> <span class="o">=</span> <span class="n">_check_config</span><span class="p">(</span><span class="n">_config</span><span class="p">)</span>
+    <span class="n">config</span><span class="p">[</span><span class="s1">'version'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'3.1'</span>
 
     <span class="n">config</span><span class="p">[</span><span class="s1">'layouts'</span><span class="p">][</span><span class="n">TAIL</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
             <span class="s1">'filename'</span><span class="p">:</span> <span class="n">TAIL</span><span class="p">,</span>  <span class="c1"># ビュワーが開いているファイルとこの値で一致判定する。</span>
@@ -1013,7 +1140,19 @@
             <span class="s1">'gamepad'</span><span class="p">:</span> <span class="n">_gamepad_sw</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
             <span class="s1">'gamepad_param'</span><span class="p">:</span> <span class="n">_gamepad_param</span><span class="p">,</span>
 
-            <span class="s1">'aeparam'</span><span class="p">:</span> <span class="n">_aeparam</span>
+            <span class="s1">'aeparam'</span><span class="p">:</span> <span class="n">_aeparam</span><span class="p">,</span>
+            <span class="s1">'tracking'</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s1">'trainid'</span><span class="p">:</span> <span class="n">_tracking_trainid</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                <span class="s1">'carnum'</span><span class="p">:</span> <span class="n">_tracking_carnum</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                <span class="s1">'dist'</span><span class="p">:</span> <span class="n">_tracking_dist</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                <span class="s1">'relative'</span><span class="p">:</span> <span class="p">{</span>
+                    <span class="s1">'x'</span><span class="p">:</span> <span class="n">_tracking_relative</span><span class="p">[</span><span class="s1">'x'</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span>
+                    <span class="s1">'y'</span><span class="p">:</span> <span class="n">_tracking_relative</span><span class="p">[</span><span class="s1">'y'</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span>
+                    <span class="s1">'z'</span><span class="p">:</span> <span class="n">_tracking_relative</span><span class="p">[</span><span class="s1">'z'</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span>
+                <span class="p">},</span>
+                <span class="s1">'af'</span><span class="p">:</span> <span class="n">_tracking_af</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+                <span class="s1">'fuzzytrack'</span><span class="p">:</span> <span class="n">_fuzzytrack</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+            <span class="p">},</span>
         <span class="p">}</span>
     <span class="n">_config</span> <span class="o">=</span> <span class="n">config</span>  <span class="c1"># グローバルに書き戻す</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">js</span><span class="p">:</span>
@@ -1196,6 +1335,137 @@
     <span class="n">_trainlist</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">GetNAME</span><span class="p">()</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">_trainlist</span><span class="p">[</span><span class="s1">'obj'</span><span class="p">]</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">t</span><span class="o">.</span><span class="n">GetDummyMode</span><span class="p">()]</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_refresh_mplist</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""モーションパスリストを更新"""</span>
+    <span class="k">global</span> <span class="n">_mplist</span>
+    <span class="n">_mplist</span><span class="p">[</span><span class="s1">'obj'</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">LAYOUT</span><span class="o">.</span><span class="n">ListMotionPath</span><span class="p">(</span><span class="n">_mplist</span><span class="p">[</span><span class="s1">'obj'</span><span class="p">])</span>
+    <span class="n">_mplist</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">mp</span><span class="o">.</span><span class="n">GetID</span><span class="p">()</span> <span class="k">for</span> <span class="n">mp</span> <span class="ow">in</span> <span class="n">_mplist</span><span class="p">[</span><span class="s1">'obj'</span><span class="p">]]</span>
+    <span class="n">_mplist</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">mp</span><span class="o">.</span><span class="n">GetNAME</span><span class="p">()</span> <span class="k">for</span> <span class="n">mp</span> <span class="ow">in</span> <span class="n">_mplist</span><span class="p">[</span><span class="s1">'obj'</span><span class="p">]]</span>
+    <span class="k">if</span> <span class="n">_mplist</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span> <span class="ow">and</span> <span class="n">_mp_selected_id</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_mplist</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]:</span>
+        <span class="n">_mp_selected_id</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">_mplist</span><span class="p">[</span><span class="s1">'id'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_start_mp</span><span class="p">(</span><span class="n">mp_obj</span><span class="p">,</span> <span class="n">track</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">at_mode</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""モーションパス連携を開始（最初から再生）"""</span>
+    <span class="k">global</span> <span class="n">_mp_active</span><span class="p">,</span> <span class="n">_mp_active_obj</span><span class="p">,</span> <span class="n">_mp_active_cam</span><span class="p">,</span> <span class="n">_mp_yaw</span><span class="p">,</span> <span class="n">_mp_pitch</span><span class="p">,</span> <span class="n">_mp_prev_pos</span><span class="p">,</span> <span class="n">_mp_dir_angle</span><span class="p">,</span> <span class="n">_mp_smooth_vx</span><span class="p">,</span> <span class="n">_mp_smooth_vz</span><span class="p">,</span> <span class="n">_mp_skip_frames</span><span class="p">,</span> <span class="n">_shake_hr</span><span class="p">,</span> <span class="n">_shake_vt</span>
+    <span class="k">if</span> <span class="n">mp_obj</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="n">tid</span> <span class="o">=</span> <span class="n">mp_obj</span><span class="o">.</span><span class="n">GetTargetID</span><span class="p">()</span>
+    <span class="n">cam</span> <span class="o">=</span> <span class="n">LAYOUT</span><span class="o">.</span><span class="n">GetCamera</span><span class="p">(</span><span class="n">tid</span><span class="p">)</span>
+    <span class="n">rtype</span> <span class="o">=</span> <span class="n">cam</span><span class="o">.</span><span class="n">GetTYPE</span><span class="p">()</span> <span class="k">if</span> <span class="n">cam</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">rtype</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>  <span class="c1"># 2: CAMERA</span>
+        <span class="n">cname</span> <span class="o">=</span> <span class="n">cam</span><span class="o">.</span><span class="n">GetNAME</span><span class="p">()</span> <span class="k">if</span> <span class="n">cam</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"None"</span>
+        <span class="n">vrmapi</span><span class="o">.</span><span class="n">LOG</span><span class="p">(</span><span class="s1">'[toruo] モーションパス(</span><span class="si">{}</span><span class="s1">)のターゲットが地上カメラではありません。(tid=</span><span class="si">{}</span><span class="s1">, rtype=</span><span class="si">{}</span><span class="s1">, cam=</span><span class="si">{}</span><span class="s1">)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">mp_obj</span><span class="o">.</span><span class="n">GetNAME</span><span class="p">(),</span> <span class="n">tid</span><span class="p">,</span> <span class="n">rtype</span><span class="p">,</span> <span class="n">cname</span><span class="p">))</span>
+        <span class="k">return</span>
+    <span class="k">if</span> <span class="n">track</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_mp_track</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">track</span>
+    <span class="k">if</span> <span class="n">at_mode</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_mp_at_mode</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">at_mode</span>
+    <span class="k">if</span> <span class="n">offset</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_mp_offset</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">offset</span><span class="p">)</span>
+    <span class="n">mp_obj</span><span class="o">.</span><span class="n">Stop</span><span class="p">()</span>
+    <span class="n">mp_obj</span><span class="o">.</span><span class="n">SetOffset</span><span class="p">(</span><span class="n">_mp_offset</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">%</span> <span class="mf">360.0</span><span class="p">)</span>
+    <span class="n">mp_obj</span><span class="o">.</span><span class="n">Start</span><span class="p">()</span>
+    <span class="n">_mp_active</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">_mp_active_obj</span> <span class="o">=</span> <span class="n">mp_obj</span>
+    <span class="n">_mp_active_cam</span> <span class="o">=</span> <span class="n">cam</span>
+    <span class="n">_mp_selected_id</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">mp_obj</span><span class="o">.</span><span class="n">GetID</span><span class="p">()</span>
+    <span class="n">_mp_yaw</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">_mp_pitch</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">_mp_prev_pos</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">_mp_smooth_vx</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">_mp_smooth_vz</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">_mp_skip_frames</span> <span class="o">=</span> <span class="mi">2</span>
+    <span class="n">_shake_hr</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">_shake_vt</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="c1"># 初期向きは地上カメラの配置角度 (GetRotate) を基準にする (0度=+X, 90度=+Z)</span>
+    <span class="n">_mp_dir_angle</span> <span class="o">=</span> <span class="n">cam</span><span class="o">.</span><span class="n">GetRotate</span><span class="p">()</span> <span class="o">*</span> <span class="n">pi</span> <span class="o">/</span> <span class="mf">180.0</span>
+    <span class="k">if</span> <span class="n">_mp_at_mode</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">theta</span> <span class="o">=</span> <span class="p">(</span><span class="n">cam</span><span class="o">.</span><span class="n">GetRotate</span><span class="p">()</span> <span class="o">+</span> <span class="n">_mp_offset</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="n">pi</span> <span class="o">/</span> <span class="mf">180.0</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">_gcdist</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">mp_pos</span> <span class="o">=</span> <span class="n">cam</span><span class="o">.</span><span class="n">GetPosition</span><span class="p">()</span>
+        <span class="n">NXSYS</span><span class="o">.</span><span class="n">SetGlobalCameraPos</span><span class="p">([</span>
+            <span class="n">mp_pos</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">mp_pos</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">mp_pos</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
+            <span class="n">mp_pos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">d</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">),</span> <span class="n">mp_pos</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">mp_pos</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">d</span> <span class="o">*</span> <span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">),</span>
+        <span class="p">])</span>
+    <span class="n">vrmapi</span><span class="o">.</span><span class="n">LOG</span><span class="p">(</span><span class="s1">'[toruo] モーションパス連携開始: (ID:</span><span class="si">{}</span><span class="s1">) </span><span class="si">{}</span><span class="s1"> -&gt; カメラID:</span><span class="si">{}</span><span class="s1"> (initRot=</span><span class="si">{:.1f}</span><span class="s1">)'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">mp_obj</span><span class="o">.</span><span class="n">GetID</span><span class="p">(),</span> <span class="n">mp_obj</span><span class="o">.</span><span class="n">GetNAME</span><span class="p">(),</span> <span class="n">tid</span><span class="p">,</span> <span class="n">cam</span><span class="o">.</span><span class="n">GetRotate</span><span class="p">()))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_stop_mp</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""モーションパス連携を停止（その場で通常の撮る夫くんに復帰）"""</span>
+    <span class="k">global</span> <span class="n">_mp_active</span><span class="p">,</span> <span class="n">_mp_active_obj</span><span class="p">,</span> <span class="n">_mp_active_cam</span><span class="p">,</span> <span class="n">_mp_prev_pos</span><span class="p">,</span> <span class="n">_mp_smooth_vx</span><span class="p">,</span> <span class="n">_mp_smooth_vz</span><span class="p">,</span> <span class="n">_shake_hr</span><span class="p">,</span> <span class="n">_shake_vt</span>
+    <span class="k">if</span> <span class="n">_mp_active_obj</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">_mp_active_obj</span><span class="o">.</span><span class="n">Stop</span><span class="p">()</span>
+    <span class="n">_mp_active</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="n">_mp_active_obj</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">_mp_active_cam</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">_mp_prev_pos</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">_mp_smooth_vx</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">_mp_smooth_vz</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">_shake_hr</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">_shake_vt</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">vrmapi</span><span class="o">.</span><span class="n">LOG</span><span class="p">(</span><span class="s1">'[toruo] モーションパス連携停止'</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="setup_mp">
+<a class="viewcode-back" href="../toruo.html#toruo.setup_mp">[ドキュメント]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">setup_mp</span><span class="p">(</span><span class="n">obj</span><span class="p">:</span> <span class="n">vrmapi</span><span class="o">.</span><span class="n">VRMLayout</span><span class="p">,</span> <span class="n">ev</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">param</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">mp</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span>
+             <span class="n">key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">track</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+             <span class="n">at_mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">=</span> <span class="s1">'relative'</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""モーションパス連携のショートカットをセットアップします。</span>
+
+<span class="sd">    レイアウトのイベントハンドラ内で ``toruo.activate(obj, ev, param)`` の次の行に記述してください。::</span>
+
+<span class="sd">        import vrmapi</span>
+<span class="sd">        import toruo</span>
+
+<span class="sd">        def vrmevent(obj, ev, param):</span>
+<span class="sd">            toruo.activate(obj, ev, param)</span>
+<span class="sd">            toruo.setup_mp(obj, ev, param, mp=10, key='U', track=False, at_mode='relative', offset=0.0)</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        obj (vrmapi.VRMLayout): イベントハンドラが受け取るobj</span>
+<span class="sd">        ev (str): イベントハンドラが受け取るev</span>
+<span class="sd">        param (dict): イベントハンドラが受け取るparam</span>
+<span class="sd">        mp (int | str): モーションパスの部品IDまたは名前</span>
+<span class="sd">        key (str | None): Start/Stopをトグルするショートカットキー（例: 'U'）</span>
+<span class="sd">        track (bool): 視点atを列車追尾にする場合True（デフォルト: False）</span>
+<span class="sd">        at_mode (str | int): 通常時の視点方向モード。'relative'(0)=進行方向基準, 'global'(1)=グローバル方角固定</span>
+<span class="sd">        offset (float): Start時のオフセット角度（度数）</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">at_mode</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="n">mode_val</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">at_mode</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s1">'global'</span> <span class="k">else</span> <span class="mi">0</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">mode_val</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">at_mode</span> <span class="k">else</span> <span class="mi">0</span>
+
+    <span class="k">if</span> <span class="n">ev</span> <span class="o">==</span> <span class="s1">'init'</span><span class="p">:</span>
+        <span class="n">mp_obj</span> <span class="o">=</span> <span class="n">LAYOUT</span><span class="o">.</span><span class="n">GetMotionPath</span><span class="p">(</span><span class="n">mp</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">mp_obj</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">vrmapi</span><span class="o">.</span><span class="n">LOG</span><span class="p">(</span><span class="s1">'[toruo] モーションパス(</span><span class="si">{}</span><span class="s1">)が見つかりません。'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">mp</span><span class="p">))</span>
+            <span class="k">return</span>
+        <span class="k">if</span> <span class="n">key</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="n">key</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+            <span class="n">evuid</span> <span class="o">=</span> <span class="n">EVUID_TORUOMP_BASE</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">_mp_shortcuts</span><span class="p">)</span>
+            <span class="n">obj</span><span class="o">.</span><span class="n">SetEventKeyDown</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">evuid</span><span class="p">)</span>
+            <span class="n">_mp_shortcuts</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s1">'mp_id'</span><span class="p">:</span> <span class="n">mp_obj</span><span class="o">.</span><span class="n">GetID</span><span class="p">(),</span>
+                <span class="s1">'mp_obj'</span><span class="p">:</span> <span class="n">mp_obj</span><span class="p">,</span>
+                <span class="s1">'track'</span><span class="p">:</span> <span class="n">track</span><span class="p">,</span>
+                <span class="s1">'at_mode'</span><span class="p">:</span> <span class="n">mode_val</span><span class="p">,</span>
+                <span class="s1">'offset'</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">offset</span><span class="p">),</span>
+            <span class="p">}</span>
+    <span class="k">elif</span> <span class="n">ev</span> <span class="o">==</span> <span class="s1">'keydown'</span> <span class="ow">and</span> <span class="n">key</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="n">param</span><span class="p">[</span><span class="s1">'keycode'</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="n">key</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="ow">and</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">_mp_shortcuts</span><span class="p">:</span>
+            <span class="n">cfg</span> <span class="o">=</span> <span class="n">_mp_shortcuts</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">_mp_active</span> <span class="ow">and</span> <span class="n">_mp_active_obj</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">_mp_active_obj</span><span class="o">.</span><span class="n">GetID</span><span class="p">()</span> <span class="o">==</span> <span class="n">cfg</span><span class="p">[</span><span class="s1">'mp_id'</span><span class="p">]:</span>
+                <span class="n">_stop_mp</span><span class="p">()</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">_start_mp</span><span class="p">(</span><span class="n">cfg</span><span class="p">[</span><span class="s1">'mp_obj'</span><span class="p">],</span> <span class="n">track</span><span class="o">=</span><span class="n">cfg</span><span class="p">[</span><span class="s1">'track'</span><span class="p">],</span> <span class="n">at_mode</span><span class="o">=</span><span class="n">cfg</span><span class="p">[</span><span class="s1">'at_mode'</span><span class="p">],</span> <span class="n">offset</span><span class="o">=</span><span class="n">cfg</span><span class="p">[</span><span class="s1">'offset'</span><span class="p">])</span></div>
+
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_dispgui</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">"""操作パネル"""</span>
     <span class="k">global</span> <span class="n">_shakemode</span>
@@ -1306,7 +1576,42 @@
                 <span class="n">IMGUI</span><span class="o">.</span><span class="n">SliderFloat</span><span class="p">(</span><span class="s1">'following_rel_theta'</span><span class="p">,</span> <span class="s2">"水平角度"</span><span class="p">,</span> <span class="n">_following_relpos</span><span class="p">[</span><span class="s1">'theta'</span><span class="p">],</span> <span class="o">-</span><span class="mf">180.0</span><span class="p">,</span> <span class="mf">180.0</span><span class="p">)</span>
                 <span class="n">IMGUI</span><span class="o">.</span><span class="n">SliderFloat</span><span class="p">(</span><span class="s1">'following_rel_phi'</span><span class="p">,</span> <span class="s2">"垂直角度"</span><span class="p">,</span> <span class="n">_following_relpos</span><span class="p">[</span><span class="s1">'phi'</span><span class="p">],</span> <span class="o">-</span><span class="mf">85.0</span><span class="p">,</span> <span class="mf">85.0</span><span class="p">)</span>
                 <span class="n">IMGUI</span><span class="o">.</span><span class="n">TreePop</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">IMGUI</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"save_tracking"</span><span class="p">,</span> <span class="s2">"追尾設定保存"</span><span class="p">):</span>
+            <span class="n">_save_config</span><span class="p">()</span>
         <span class="n">IMGUI</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">_tracking_car</span><span class="p">))</span>
+        <span class="n">IMGUI</span><span class="o">.</span><span class="n">TreePop</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">IMGUI</span><span class="o">.</span><span class="n">TreeNode</span><span class="p">(</span><span class="s2">"mpctrl"</span><span class="p">,</span> <span class="s2">"モーションパス連携"</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">IMGUI</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"mplist"</span><span class="p">,</span> <span class="s2">"MPリストを更新"</span><span class="p">):</span>
+            <span class="n">_refresh_mplist</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">_mplist</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]:</span>
+            <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">mpid</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">_mplist</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]):</span>
+                <span class="n">label</span> <span class="o">=</span> <span class="s2">"[</span><span class="si">{}</span><span class="s2">] </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">mpid</span><span class="p">,</span> <span class="n">_mplist</span><span class="p">[</span><span class="s1">'name'</span><span class="p">][</span><span class="n">i</span><span class="p">])</span>
+                <span class="n">IMGUI</span><span class="o">.</span><span class="n">RadioButton</span><span class="p">(</span><span class="s2">"mp</span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">mpid</span><span class="p">),</span> <span class="n">label</span><span class="p">,</span> <span class="n">_mp_selected_id</span><span class="p">,</span> <span class="n">mpid</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">IMGUI</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">"モーションパスがありません。"</span><span class="p">)</span>
+
+        <span class="n">IMGUI</span><span class="o">.</span><span class="n">Separator</span><span class="p">()</span>
+        <span class="n">IMGUI</span><span class="o">.</span><span class="n">Checkbox</span><span class="p">(</span><span class="s2">"mptrack"</span><span class="p">,</span> <span class="s2">"視点at: 列車追尾"</span><span class="p">,</span> <span class="n">_mp_track</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">_mp_track</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+            <span class="n">IMGUI</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">"通常時の視点方向"</span><span class="p">)</span>
+            <span class="n">IMGUI</span><span class="o">.</span><span class="n">RadioButton</span><span class="p">(</span><span class="s2">"mpat_rel"</span><span class="p">,</span> <span class="s2">"パス進行方向基準"</span><span class="p">,</span> <span class="n">_mp_at_mode</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">IMGUI</span><span class="o">.</span><span class="n">SameLine</span><span class="p">()</span>
+            <span class="n">IMGUI</span><span class="o">.</span><span class="n">RadioButton</span><span class="p">(</span><span class="s2">"mpat_glb"</span><span class="p">,</span> <span class="s2">"グローバル方角固定"</span><span class="p">,</span> <span class="n">_mp_at_mode</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">IMGUI</span><span class="o">.</span><span class="n">SliderFloat</span><span class="p">(</span><span class="s2">"mpoffset"</span><span class="p">,</span> <span class="s2">"Start時オフセット角度"</span><span class="p">,</span> <span class="n">_mp_offset</span><span class="p">,</span> <span class="o">-</span><span class="mf">180.0</span><span class="p">,</span> <span class="mf">180.0</span><span class="p">)</span>
+
+        <span class="n">IMGUI</span><span class="o">.</span><span class="n">Separator</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">_mp_active</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">IMGUI</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"mpstop"</span><span class="p">,</span> <span class="s2">"モーションパス STOP"</span><span class="p">):</span>
+                <span class="n">_stop_mp</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">_mp_active_obj</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">IMGUI</span><span class="o">.</span><span class="n">SameLine</span><span class="p">()</span>
+                <span class="n">IMGUI</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">"再生中: </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">_mp_active_obj</span><span class="o">.</span><span class="n">GetNAME</span><span class="p">()))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">IMGUI</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"mpstart"</span><span class="p">,</span> <span class="s2">"モーションパス START"</span><span class="p">):</span>
+                <span class="k">if</span> <span class="n">_mp_selected_id</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="n">_mplist</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]:</span>
+                    <span class="n">idx</span> <span class="o">=</span> <span class="n">_mplist</span><span class="p">[</span><span class="s1">'id'</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">_mp_selected_id</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+                    <span class="n">_start_mp</span><span class="p">(</span><span class="n">_mplist</span><span class="p">[</span><span class="s1">'obj'</span><span class="p">][</span><span class="n">idx</span><span class="p">])</span>
         <span class="n">IMGUI</span><span class="o">.</span><span class="n">TreePop</span><span class="p">()</span>
 
     <span class="k">if</span> <span class="n">IMGUI</span><span class="o">.</span><span class="n">TreeNode</span><span class="p">(</span><span class="s2">"sunpos"</span><span class="p">,</span> <span class="s2">"撮影環境設定"</span><span class="p">):</span>
@@ -1397,7 +1702,7 @@
     <span class="k">if</span> <span class="n">IMGUI</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="s2">"closer"</span><span class="p">,</span> <span class="s2">"メニューを閉じる"</span><span class="p">):</span>
         <span class="k">global</span> <span class="n">_guidisp</span>
         <span class="n">_guidisp</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="k">if</span> <span class="n">DEBUG</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">IMGUI</span><span class="o">.</span><span class="n">TreeNode</span><span class="p">(</span><span class="s2">"debug"</span><span class="p">,</span> <span class="s2">"デバッグ情報"</span><span class="p">):</span>
         <span class="n">pos</span> <span class="o">=</span> <span class="n">NXSYS</span><span class="o">.</span><span class="n">GetGlobalCameraPos</span><span class="p">()</span>
         <span class="n">pos_from</span> <span class="o">=</span> <span class="n">pos</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span>
         <span class="n">pos_at</span> <span class="o">=</span> <span class="n">pos</span><span class="p">[</span><span class="mi">3</span><span class="p">:]</span>
@@ -1406,7 +1711,8 @@
         <span class="n">IMGUI</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">"Dist: </span><span class="si">{:.2f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">vecdistance</span><span class="p">(</span><span class="n">pos_from</span><span class="p">,</span> <span class="n">pos_at</span><span class="p">)))</span>
         <span class="n">IMGUI</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">"L   : </span><span class="si">{:.3f}</span><span class="s2">, </span><span class="si">{:.3f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">NXSYS</span><span class="o">.</span><span class="n">GetGamepadAnalogStickLX</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">NXSYS</span><span class="o">.</span><span class="n">GetGamepadAnalogStickLY</span><span class="p">(</span><span class="mi">0</span><span class="p">)))</span>
         <span class="n">IMGUI</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">"Dash: </span><span class="si">{:.2f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">_dash_factor</span><span class="p">))</span>
-    <span class="n">IMGUI</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s1">'撮る夫くん Ver.</span><span class="si">{}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">__version__</span><span class="p">))</span>
+        <span class="n">IMGUI</span><span class="o">.</span><span class="n">TreePop</span><span class="p">()</span>
+    <span class="n">IMGUI</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="sa">f</span><span class="s1">'撮る夫くん Ver.</span><span class="si">{</span><span class="n">__version__</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
     <span class="n">IMGUI</span><span class="o">.</span><span class="n">End</span><span class="p">()</span>
 
 
