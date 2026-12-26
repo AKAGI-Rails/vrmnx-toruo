@@ -361,7 +361,7 @@
     <span class="nb">print</span><span class="p">(</span><span class="s1">'VRMAPIが見つかりません。VRMNXシステムでしか動作しません。'</span><span class="p">)</span>
     <span class="k">raise</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sin</span><span class="p">,</span><span class="n">cos</span><span class="p">,</span><span class="n">tan</span><span class="p">,</span><span class="n">sqrt</span><span class="p">,</span> <span class="n">pi</span><span class="p">,</span> <span class="nb">pow</span><span class="p">,</span> <span class="n">ceil</span><span class="p">,</span><span class="n">floor</span><span class="p">,</span> <span class="n">atan2</span><span class="p">,</span> <span class="n">exp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sin</span><span class="p">,</span><span class="n">cos</span><span class="p">,</span><span class="n">tan</span><span class="p">,</span><span class="n">sqrt</span><span class="p">,</span> <span class="n">pi</span><span class="p">,</span> <span class="nb">pow</span><span class="p">,</span> <span class="n">ceil</span><span class="p">,</span><span class="n">floor</span><span class="p">,</span> <span class="n">atan2</span><span class="p">,</span> <span class="n">exp</span><span class="p">,</span> <span class="n">inf</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">random</span><span class="w"> </span><span class="kn">import</span> <span class="n">triangular</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os.path</span>
@@ -1831,20 +1831,37 @@
     <span class="k">return</span> <span class="p">[[</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">),</span> <span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="o">*</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">),</span> <span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]]</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">sgn</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Get sign of variable x."""</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">sgn</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""数値の符号を取得。</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        x (float): 対象の数値。</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        int: -1, 0, 1 のいずれか。x &lt; 0 の場合は -1、x == 0 の場合は 0、x &gt; 0 の場合は 1。</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="p">(</span><span class="n">x</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">x</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">)</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">clip</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">lb</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Clip (limit) the value of x between [lb, ub]"""</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">clip</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">lb</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="n">inf</span><span class="p">,</span> <span class="n">ub</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">inf</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""値を [lb, ub] の範囲に制限（クリップ）する。</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        x (float): 対象の値。</span>
+<span class="sd">        lb (float, optional): 下限値。既定値は ``-inf``（下限制限なし）。</span>
+<span class="sd">        ub (float, optional): 上限値。既定値は ``inf``（上限制限なし）。</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        float: ``[lb, ub]`` の範囲に収められた値。</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: ``ub &lt; lb`` の場合。</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">ub</span> <span class="o">&lt;</span> <span class="n">lb</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid bounds are given; lb=</span><span class="si">{</span><span class="n">lb</span><span class="si">}</span><span class="s2">, ub=</span><span class="si">{</span><span class="n">ub</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">lb</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="n">lb</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">lb</span>
-    <span class="k">if</span> <span class="n">ub</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="n">ub</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">ub</span>
+    <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="n">lb</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">lb</span>
+    <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="n">ub</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">ub</span>
     <span class="k">return</span> <span class="n">x</span>
 
 <span class="k">if</span> <span class="vm">__name__</span><span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
