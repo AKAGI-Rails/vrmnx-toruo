@@ -16,6 +16,7 @@
    クイックスタート <quickstart>
    リファレンス <toruo>
    視点保存機能 <saving>
+   motionpath
    history
    VRM Terminal Downloads <http://akagivrm.sokushinbutsu.com/download/>
 
